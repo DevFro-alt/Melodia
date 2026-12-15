@@ -1,0 +1,24 @@
+101 ICON "logo melodia utama (1).ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "PBO Kelompok 1"
+      VALUE "FileDescription", "Melodia"
+      VALUE "FileVersion", "1.0.0.0"
+      VALUE "InternalName", "Melodia"
+      VALUE "OriginalFilename", "Melodia.exe"
+      VALUE "ProductName", "Melodia"
+      VALUE "ProductVersion", "1.0.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

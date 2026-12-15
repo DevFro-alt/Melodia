@@ -1,0 +1,1853 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 15% 20%, #3b82f6 0%, #1d4ed8 35%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    color: #1e293b;
+}
+
+/* WINDOW UTAMA MELODIA (FROSTED GLASS) */
+.melodia-window {
+    width: 100%;
+    max-width: 1320px;
+    height: 90vh;
+    min-height: 650px;
+    background: rgba(235, 243, 255, 0.84);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    border-radius: 26px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+    display: flex;
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 225px;
+    background: rgba(255, 255, 255, 0.45);
+    border-right: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-text h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.brand-text p {
+    font-size: 0.68rem;
+    color: #64748b;
+    line-height: 1.25;
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #475569;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.nav-item.active {
+    background: linear-gradient(90deg, #a3e635 0%, #d9f99d 100%);
+    color: #1a2e05;
+    box-shadow: 0 4px 12px rgba(163, 230, 53, 0.35);
+}
+
+/* EQUALIZER BARS KIRI BAWAH */
+.equalizer-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 55px;
+    padding: 6px 10px;
+}
+
+.eq-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 14px;
+}
+
+.eq-col span {
+    height: 4px;
+    border-radius: 2px;
+    display: block;
+}
+
+.eq-col.green span { background: #4ade80; }
+.eq-col.lime span { background: #a3e635; }
+.eq-col.yellow span { background: #facc15; }
+.eq-col.orange span { background: #fb923c; }
+.eq-col.red span { background: #f87171; }
+.eq-col.pink span { background: #fb7185; }
+
+.equalizer-bars.playing .eq-col span {
+    animation: eqPulse 0.7s infinite alternate;
+}
+
+@keyframes eqPulse {
+    from { opacity: 0.45; transform: scaleX(0.92); }
+    to { opacity: 1; transform: scaleX(1.05); }
+}
+
+/* CONTENT AREA */
+.content-area {
+    flex: 1;
+    min-width: 0;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    padding: 9px 14px;
+    width: 440px;
+    max-width: 55%;
+    gap: 10px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex: 1;
+    font-size: 0.88rem;
+    color: #1e293b;
+}
+
+.shortcut-badge {
+    font-size: 0.72rem;
+    color: #64748b;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.circle-icon-btn, .user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.win-controls {
+    display: flex;
+    gap: 14px;
+    color: #475569;
+    font-size: 0.85rem;
+    margin-left: 8px;
+}
+
+/* GLASS CARD BASE */
+.glass-card {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(148, 163, 184, 0.14);
+    min-width: 0;
+}
+
+/* HOME GRID & SUBPAGES WORKSPACE */
+.page-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#subpages-workspace {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 310px !important;
+    overflow: hidden;
+}
+
+#subpages-workspace > * {
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 18px;
+    flex: 1;
+}
+
+.home-left-col, .home-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* HERO NOW PLAYING CARD */
+.hero-player-card {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 24px 28px;
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.78), rgba(224,238,255,0.65));
+}
+
+.sparkles {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 1.3rem;
+}
+
+.album-vinyl-wrap {
+    position: relative;
+    width: 185px;
+    height: 185px;
+    flex-shrink: 0;
+}
+
+.album-cover-box {
+    width: 185px;
+    height: 185px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.22);
+}
+
+.album-cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-heart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.vinyl-disc {
+    position: absolute;
+    top: 10px;
+    right: -34px;
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #334155 18%, #0f172a 20%, #1e293b 45%, #090d16 70%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.vinyl-disc.spinning {
+    animation: spinDisc 6s linear infinite;
+}
+
+@keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.vinyl-inner {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    border: 6px solid #475569;
+}
+
+.hero-controls-side {
+    flex: 1;
+    padding-left: 14px;
+    min-width: 0;
+}
+
+.hero-controls-side h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hero-controls-side p {
+    font-size: 0.92rem;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.hero-progress input[type="range"] {
+    width: 100%;
+    accent-color: #84cc16;
+    cursor: pointer;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.ctrl-icon {
+    background: transparent;
+    border: none;
+    font-size: 1.15rem;
+    color: #334155;
+    cursor: pointer;
+}
+
+.lime-play-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #a3e635, #65a30d);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(132, 204, 22, 0.45);
+}
+
+/* YOUR PLAYLIST STRIP */
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.card-head h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.see-all-link {
+    font-size: 0.8rem;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.playlist-cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pl-card {
+    min-width: 0;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 16px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1.5px solid transparent;
+}
+
+.pl-card:hover, .pl-card.active-song-card {
+    border-color: #84cc16;
+    transform: translateY(-2px);
+}
+
+.pl-card img {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.pl-card h4 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pl-card span {
+    font-size: 0.7rem;
+    color: #64748b;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.add-playlist-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px dashed #cbd5e1;
+    min-height: 145px;
+}
+
+.plus-sign {
+    font-size: 1.8rem;
+    color: #f97316;
+    font-weight: 600;
+}
+
+/* TODAY'S TASKS */
+.tasks-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.today-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+.today-task-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.task-check-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.task-check-circle.done {
+    background: #84cc16;
+    border-color: #84cc16;
+}
+
+/* NEXT ALARM CARD */
+.next-alarm-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(254,243,199,0.55));
+    min-width: 0;
+    overflow: hidden;
+}
+
+.sparkles-sm {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+}
+
+.alarm-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.next-alarm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.next-alarm-row > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.big-alarm-time {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.big-alarm-time small {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.alarm-task-label,
+.alarm-song-sub {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.alarm-task-label {
+    font-size: 0.8rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+.alarm-song-sub {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.coral-play-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #fb7185, #f97316);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+    flex-shrink: 0;
+}
+
+/* =================================================== */
+/* HALAMAN SCHEDULE (1 FRAME PENUH TANPA SCROLL)       */
+/* =================================================== */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr);
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+}
+
+.schedule-list-panel,
+.add-task-panel,
+.schedule-right-col {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.sched-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.sched-title-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+}
+
+.green-cal-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #dcfce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.sched-title-wrap h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.sched-title-wrap p {
+    font-size: 0.74rem;
+    color: #64748b;
+}
+
+.synced-badge {
+    font-size: 0.7rem;
+    color: #16a34a;
+    font-weight: 700;
+    background: rgba(255,255,255,0.8);
+    padding: 4px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.filter-pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.pill {
+    border: none;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pill.active {
+    background: #a3e635;
+    color: #1a2e05;
+}
+
+.schedule-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.sched-row-card {
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 4px solid #84cc16;
+    min-width: 0;
+}
+
+.sched-time-col {
+    min-width: 72px;
+    flex-shrink: 0;
+}
+
+.sched-time-col small {
+    display: block;
+    font-size: 0.68rem;
+    color: #64748b;
+}
+
+.sched-time-col strong {
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.sched-desc-col {
+    flex: 1;
+    padding: 0 10px;
+    min-width: 0;
+}
+
+.sched-desc-col h4,
+.sched-desc-col span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sched-desc-col h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.sched-desc-col span {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+/* FORM ADD NEW TASK */
+.add-task-panel h3 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+}
+
+.add-task-panel label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #475569;
+    margin: 10px 0 5px;
+}
+
+.glass-input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 0.84rem;
+    outline: none;
+}
+
+.date-time-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+}
+
+.music-picker-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.music-picker-box img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.music-picker-box select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: 0.82rem;
+    font-weight: 600;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.form-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn-cancel {
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.75);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-lime {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #a3e635, #65a30d);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.schedule-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.mini-player-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.mini-player-card > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mini-player-card img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mini-info {
+    flex: 1 1 0%;
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mini-info h4,
+.mini-info span {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mini-info h4 {
+    font-size: 0.82rem;
+}
+
+.mini-info span {
+    font-size: 0.7rem;
+    color: #64748b;
+}
+
+.mini-ctrl {
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* LIBRARY VIEW */
+.full-song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lib-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.75);
+    padding: 10px 14px;
+    border-radius: 14px;
+    min-width: 0;
+}
+
+/* =================================================== */
+/* DESKTOP NOTIFICATION POP-UP (GAMBAR 3)              */
+/* =================================================== */
+.desktop-toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 390px;
+    background: rgba(241, 246, 255, 0.94);
+    backdrop-filter: blur(22px);
+    border: 1.5px solid #ffffff;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+    z-index: 9999;
+    animation: slideToast 0.35s ease;
+}
+
+@keyframes slideToast {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+}
+
+.toast-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.melodia-mini-icon {
+    background: #fb923c;
+    color: #fff;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+.toast-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64748b;
+}
+
+.toast-close {
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #475569;
+}
+
+.toast-body {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.toast-body img {
+    width: 62px;
+    height: 62px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.toast-alert-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.toast-task {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #334155;
+    margin: 2px 0;
+}
+
+.toast-song {
+    font-size: 0.76rem;
+    color: #64748b;
+}
+
+.toast-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.toast-btn {
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.toast-btn:hover {
+    background: #a3e635;
+    border-color: #84cc16;
+}
+
+/* =================================================== */
+/* 4. SETTINGS APPEARANCE, SKY TOGGLE & DARK MODE      */
+/* =================================================== */
+.settings-desc {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.settings-theme-row {
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.sky-switch-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.theme-status-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    min-width: 92px;
+    text-align: right;
+}
+
+.sky-toggle {
+    position: relative;
+    display: inline-block;
+    width: 82px;
+    height: 40px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sky-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.sky-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 55%, #bae6fd 100%);
+    box-shadow: inset 0 3px 8px rgba(15, 23, 42, 0.2), 0 4px 12px rgba(56, 189, 248, 0.35);
+    transition: all 0.45s cubic-bezier(0.68, -0.35, 0.27, 1.35);
+    overflow: hidden;
+}
+
+/* Matahari (Light) -> Bulan (Dark) */
+.sky-orb {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fef08a, #facc15 65%, #f59e0b);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.9), 0 0 22px rgba(251, 146, 60, 0.45);
+    transition: all 0.45s cubic-bezier(0.68, -0.35, 0.27, 1.35);
+    z-index: 3;
+}
+
+/* Kawah Bulan */
+.sky-orb .crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.55);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.sky-orb .c1 { width: 7px; height: 7px; top: 7px; left: 16px; }
+.sky-orb .c2 { width: 5px; height: 5px; top: 17px; left: 9px; }
+.sky-orb .c3 { width: 4px; height: 4px; top: 18px; left: 19px; }
+
+/* Awan Siang */
+.sky-clouds {
+    position: absolute;
+    inset: 0;
+    transition: all 0.4s ease;
+    z-index: 2;
+}
+.sky-clouds i {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+}
+.sky-clouds i:nth-child(1) { width: 22px; height: 8px; right: 11px; top: 22px; }
+.sky-clouds i:nth-child(2) { width: 15px; height: 7px; right: 20px; top: 13px; opacity: 0.85; }
+
+/* Bintang Malam */
+.sky-stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: all 0.45s ease;
+    z-index: 2;
+}
+.sky-stars i {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #ffffff;
+    animation: twinkleStar 1.8s infinite alternate;
+}
+.sky-stars i:nth-child(1) { width: 3px; height: 3px; left: 14px; top: 10px; animation-delay: 0s; }
+.sky-stars i:nth-child(2) { width: 2px; height: 2px; left: 26px; top: 24px; animation-delay: 0.4s; }
+.sky-stars i:nth-child(3) { width: 3px; height: 3px; left: 32px; top: 12px; animation-delay: 0.8s; }
+.sky-stars i:nth-child(4) { width: 2px; height: 2px; left: 16px; top: 27px; animation-delay: 1.2s; }
+
+@keyframes twinkleStar {
+    from { opacity: 0.35; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.25); }
+}
+
+/* State Aktif: Dark Mode */
+.sky-toggle input:checked + .sky-slider {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.sky-toggle input:checked + .sky-slider .sky-orb {
+    transform: translateX(42px) rotate(-20deg);
+    background: radial-gradient(circle at 35% 35%, #f8fafc, #e2e8f0 65%, #cbd5e1);
+    box-shadow: 0 0 12px rgba(226, 232, 240, 0.85), inset -3px -2px 0 rgba(148, 163, 184, 0.5);
+}
+
+.sky-toggle input:checked + .sky-slider .crater {
+    opacity: 1;
+}
+
+.sky-toggle input:checked + .sky-slider .sky-clouds {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.sky-toggle input:checked + .sky-slider .sky-stars {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efek interaktif tombol lain di Settings */
+#settings-notif-btn,
+#settings-reset-btn {
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+#settings-notif-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(132, 204, 22, 0.45);
+}
+
+#settings-reset-btn:hover {
+    transform: translateY(-2px);
+    border-color: #ef4444 !important;
+    color: #ef4444;
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.22);
+}
+
+#settings-notif-btn:active,
+#settings-reset-btn:active {
+    transform: scale(0.96);
+}
+
+/* Transisi halus saat berganti tema */
+body,
+.melodia-window,
+.sidebar,
+.glass-card,
+.search-bar,
+.pl-card,
+.sched-row-card,
+.lib-row {
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* ---------- TEMA DARK MODE ---------- */
+body.dark-mode {
+    background: radial-gradient(circle at 15% 20%, #1e293b 0%, #0f172a 45%, #020617 100%);
+    color: #e2e8f0;
+}
+
+body.dark-mode .melodia-window {
+    background: rgba(15, 23, 42, 0.86);
+    border-color: rgba(148, 163, 184, 0.22);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+}
+
+body.dark-mode .sidebar {
+    background: rgba(15, 23, 42, 0.58);
+    border-right-color: rgba(148, 163, 184, 0.16);
+}
+
+body.dark-mode .brand-text h1,
+body.dark-mode .hero-controls-side h2,
+body.dark-mode .card-head h2,
+body.dark-mode .card-head h3,
+body.dark-mode .pl-card h4,
+body.dark-mode .big-alarm-time,
+body.dark-mode .sched-title-wrap h2,
+body.dark-mode .sched-time-col strong,
+body.dark-mode .sched-desc-col h4,
+body.dark-mode .add-task-panel h3,
+body.dark-mode .mini-info h4,
+body.dark-mode .lib-row strong,
+body.dark-mode #page-settings h2,
+body.dark-mode #page-settings h3,
+body.dark-mode #page-settings h4 {
+    color: #f8fafc;
+}
+
+body.dark-mode .brand-text p,
+body.dark-mode .hero-controls-side p,
+body.dark-mode .time-row,
+body.dark-mode .see-all-link,
+body.dark-mode .pl-card span,
+body.dark-mode .alarm-song-sub,
+body.dark-mode .sched-title-wrap p,
+body.dark-mode .sched-time-col small,
+body.dark-mode .sched-desc-col span,
+body.dark-mode .mini-info span,
+body.dark-mode .settings-desc,
+body.dark-mode .win-controls,
+body.dark-mode #page-settings p {
+    color: #94a3b8;
+}
+
+body.dark-mode .theme-status-label {
+    color: #cbd5e1;
+}
+
+body.dark-mode .nav-item {
+    color: #cbd5e1;
+}
+
+body.dark-mode .nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .nav-item.active {
+    background: linear-gradient(90deg, #a3e635 0%, #84cc16 100%);
+    color: #0f172a;
+}
+
+body.dark-mode .search-bar {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(148, 163, 184, 0.25);
+}
+
+body.dark-mode .search-bar input {
+    color: #f1f5f9;
+}
+
+body.dark-mode .search-bar input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .shortcut-badge {
+    background: rgba(51, 65, 85, 0.9);
+    color: #cbd5e1;
+}
+
+body.dark-mode .circle-icon-btn,
+body.dark-mode .user-avatar {
+    background: rgba(30, 41, 59, 0.85);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #f1f5f9;
+}
+
+body.dark-mode .glass-card {
+    background: rgba(30, 41, 59, 0.68);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color: #e2e8f0;
+}
+
+body.dark-mode .hero-player-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.84));
+}
+
+body.dark-mode .cover-heart-btn {
+    background: rgba(15, 23, 42, 0.82);
+}
+
+body.dark-mode .ctrl-icon,
+body.dark-mode .mini-ctrl {
+    color: #e2e8f0;
+}
+
+body.dark-mode .pl-card,
+body.dark-mode .sched-row-card,
+body.dark-mode .lib-row {
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+}
+
+body.dark-mode .add-playlist-box {
+    border-color: rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+}
+
+body.dark-mode .today-task-row,
+body.dark-mode .alarm-head,
+body.dark-mode .alarm-task-label,
+body.dark-mode .add-task-panel label {
+    color: #cbd5e1;
+}
+
+body.dark-mode .task-check-circle {
+    border-color: #475569;
+}
+
+body.dark-mode .next-alarm-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(120, 53, 15, 0.35));
+}
+
+body.dark-mode .green-cal-box {
+    background: rgba(22, 163, 74, 0.22);
+}
+
+body.dark-mode .synced-badge {
+    background: rgba(22, 163, 74, 0.2);
+    color: #4ade80;
+}
+
+body.dark-mode .pill {
+    background: rgba(30, 41, 59, 0.85);
+    color: #cbd5e1;
+}
+
+body.dark-mode .pill.active {
+    background: #a3e635;
+    color: #0f172a;
+}
+
+body.dark-mode .glass-input,
+body.dark-mode .music-picker-box {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(148, 163, 184, 0.3);
+    color: #f8fafc;
+    color-scheme: dark;
+}
+
+body.dark-mode .music-picker-box select {
+    color: #f8fafc;
+}
+
+body.dark-mode .music-picker-box select option {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-mode .btn-cancel,
+body.dark-mode #settings-reset-btn {
+    background: rgba(51, 65, 85, 0.85);
+    border-color: #475569 !important;
+    color: #e2e8f0;
+}
+
+body.dark-mode #settings-reset-btn:hover {
+    border-color: #f87171 !important;
+    color: #f87171;
+}
+
+body.dark-mode .desktop-toast {
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(148, 163, 184, 0.28);
+}
+
+body.dark-mode .toast-brand,
+body.dark-mode .toast-alert-title {
+    color: #f8fafc;
+}
+
+body.dark-mode .toast-task {
+    color: #e2e8f0;
+}
+
+body.dark-mode .toast-meta,
+body.dark-mode .toast-song {
+    color: #94a3b8;
+}
+
+body.dark-mode .toast-close {
+    color: #cbd5e1;
+}
+
+body.dark-mode .toast-btn {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-mode .toast-btn:hover {
+    background: #a3e635;
+    color: #0f172a;
+}
+
+html, body {
+    height: 100vh !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden !important;
+}
+
+.melodia-window {
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    max-height: 100vh !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+.sidebar {
+    height: 100% !important;
+    border-radius: 0 !important;
+    padding: 16px 14px !important;
+    overflow: hidden;
+}
+
+.content-area {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 14px 18px !important;
+    gap: 12px !important;
+}
+
+.topbar {
+    flex-shrink: 0;
+    margin-bottom: 0 !important;
+}
+
+/* Opsional: hilangkan tombol — ▢ ✕ tiruan di pojok kanan atas karena sudah full window */
+.win-controls {
+    display: none !important;
+}
+
+.page-view {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* --- HOME GRID: PAS 1 LAYAR --- */
+.home-grid {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    gap: 14px !important;
+}
+
+.home-left-col,
+.home-right-col {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+}
+
+.hero-player-card {
+    flex: 1.25;
+    min-height: 0;
+    padding: 16px 20px !important;
+    align-items: center;
+}
+
+.album-cover-box {
+    width: clamp(120px, 18vh, 175px) !important;
+    height: clamp(120px, 18vh, 175px) !important;
+}
+
+.vinyl-disc {
+    width: clamp(110px, 16.5vh, 160px) !important;
+    height: clamp(110px, 16.5vh, 160px) !important;
+}
+
+.hero-controls-side h2 {
+    font-size: clamp(1.2rem, 2.4vh, 1.65rem) !important;
+}
+
+.hero-progress {
+    margin: 8px 0 !important;
+}
+
+.hero-volume {
+    margin-top: 8px !important;
+}
+
+.playlist-strip-card {
+    flex: 1;
+    min-height: 0;
+    padding: 14px 18px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.playlist-cards-row {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+    gap: 12px !important;
+}
+
+.pl-card {
+    padding: 8px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pl-card img {
+    height: clamp(68px, 11vh, 105px) !important;
+    object-fit: cover;
+}
+
+.pl-card h4 {
+    font-size: 0.85rem !important;
+    margin: 6px 0 2px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pl-card span {
+    font-size: 0.72rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tasks-card {
+    flex: 1;
+    min-height: 0;
+    padding: 16px !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.today-task-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.next-alarm-card {
+    flex-shrink: 0;
+    padding: 14px 18px !important;
+}
+
+.big-alarm-time {
+    font-size: clamp(1.4rem, 3vh, 2rem) !important;
+}
+
+/* --- HALAMAN LAIN (SEMUA LAGU, PLAYLISTS, SCHEDULE, SETTINGS) --- */
+.full-library-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.full-song-list,
+.playlists-grid,
+.schedule-items-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.schedule-grid {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    gap: 14px !important;
+}
+
+.schedule-list-panel,
+.add-task-panel,
+.schedule-right-col {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.shutdown-btn {
+    color: #ef4444;
+    font-weight: 800;
+}
+.shutdown-btn:hover {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: #ef4444 !important;
+}
+
+.fs-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+}
+.fs-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.fs-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #cbd5e1;
+    border-radius: 999px;
+    transition: 0.25s;
+}
+body.dark-mode .fs-slider {
+    background-color: #334155;
+}
+.fs-slider::before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: 0.25s;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+}
+.fs-switch input:checked + .fs-slider {
+    background: linear-gradient(135deg, #22c55e, #84cc16);
+}
+.fs-switch input:checked + .fs-slider::before {
+    transform: translateX(24px);
+}
+
+/* === BUTTON KONTROL PEMUTAR MUSIK (PENGGANTI EMOJI) === */
+.hero-buttons {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin: 10px 0 6px !important;
+}
+
+.player-ctrl-btn {
+    position: relative;
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0;
+    border-radius: 12px !important;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.72);
+    color: #334155;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+.player-ctrl-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+}
+.player-ctrl-btn:hover {
+    background: rgba(132, 204, 22, 0.18);
+    border-color: #84cc16;
+    color: #3f6212;
+    transform: translateY(-1px);
+}
+
+/* Saat Shuffle atau Repeat menyala -> tetap terang putih di Light & Dark Mode */
+.player-ctrl-btn.active,
+body.dark-mode .player-ctrl-btn.active {
+    background: linear-gradient(135deg, #22c55e, #84cc16) !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 14px rgba(132, 204, 22, 0.5), 0 0 6px rgba(255, 255, 255, 0.25) !important;
+}
+.player-ctrl-btn.active svg,
+body.dark-mode .player-ctrl-btn.active svg {
+    stroke: #ffffff !important;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.75));
+}
+.player-ctrl-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 6px #84cc16;
+}
+
+body.dark-mode .player-ctrl-btn {
+    background: rgba(30, 41, 59, 0.85);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+}
+body.dark-mode .player-ctrl-btn:hover {
+    background: rgba(163, 230, 53, 0.2);
+    border-color: #a3e635;
+    color: #ffffff;
+}
+
+/* Badge angka "1" saat Repeat 1 Lagu aktif */
+.repeat-one-badge {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    font-size: 0.64rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffffff !important;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    display: none;
+}
+.player-ctrl-btn.repeat-one .repeat-one-badge {
+    display: block;
+}
+
+/* Perbaikan posisi & ukuran tombol Play/Pause agar rapi di tengah */
+.lime-play-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    color: #ffffff !important;
+    flex-shrink: 0;
+}
+.hero-buttons .lime-play-btn {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important;
+}
+.lime-play-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    fill: #ffffff !important;
+    display: block !important;
+    margin: 0 !important;
+}
+
+.mini-ctrl {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+.mini-ctrl svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: currentColor !important;
+    display: block !important;
+}

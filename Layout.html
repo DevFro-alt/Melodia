@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melodia — Music Every Moment in Rhythm</title>
+    <link rel="stylesheet" href="Layout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* WINDOW WIDTH ADJUSTMENT SO SLIM RIGHT GRID DOES NOT CRAMP LEFT PAGES */
+        .melodia-window {
+            width: min(96vw, 1440px);
+        }
+
+        /* BELL NOTIFICATION PANEL STACKING & SCROLLING */
+        .desktop-toast {
+            max-height: 78vh;
+            overflow-y: auto;
+        }
+
+        .toast-items-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast-reminder-item + .toast-reminder-item {
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+            padding-top: 12px;
+        }
+
+        .toast-creative-desc {
+            font-size: 0.78rem;
+            line-height: 1.4;
+            opacity: 0.85;
+            margin-top: 3px;
+        }
+
+        .toast-btn.remove-btn:hover {
+            background: rgba(239, 68, 68, 0.22);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+        }
+
+        .toast-ringing-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* SHARED SUB-PAGE WORKSPACE (ALL SONGS, LIKED, SCHEDULE, PLAYLISTS, SETTINGS) */
+        .subpages-workspace {
+            display: none;
+            grid-template-columns: minmax(0, 1fr) 275px;
+            gap: 14px;
+            flex: 1;
+            min-height: 0;
+            align-items: stretch;
+        }
+
+        .subpages-left-main {
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .subpages-left-main > .page-view {
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* TWO-COLUMN SCHEDULE GRID INSIDE LEFT AREA */
+        #page-schedule .schedule-grid {
+            grid-template-columns: 1.15fr 1fr;
+            gap: 14px;
+        }
+
+        /* RIGHT GRID COLUMN: TODAY'S TASKS -> NEXT ALARM -> MINI MUSIC PLAYER */
+        .subpage-right-col {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto auto;
+            gap: 12px;
+            min-height: 0;
+            margin-left: 4px;
+        }
+
+        .subpage-right-col .tasks-card-sm {
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 14px 16px;
+        }
+
+        .subpage-right-col .today-task-list {
+            overflow-y: auto;
+        }
+
+        .subpage-right-col .next-alarm-card {
+            padding: 14px 16px;
+        }
+
+        .subpage-right-col .big-alarm-time {
+            font-size: 1.55rem;
+        }
+
+        /* COMPACT MUSIC PLAYER LAYER BELOW NEXT ALARM (PREV / PLAY-PAUSE / NEXT ONLY) */
+        .subpage-player-card {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subpage-player-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .subpage-player-top img {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .subpage-player-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .subpage-player-meta h4 {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .subpage-player-meta span {
+            display: block;
+            font-size: 0.74rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        body.dark-mode .subpage-player-meta span {
+            color: #94a3b8;
+        }
+
+        .subpage-player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding-top: 2px;
+        }
+
+        .subpage-player-controls .player-ctrl-btn {
+            width: 34px;
+            height: 34px;
+        }
+
+        .subpage-player-controls .lime-play-btn {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* CUSTOMIZE SONG & PLAYLISTS FEATURE STYLING: */
+        .genre-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(132, 204, 22, 0.16);
+            color: #4d7c0f;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        body.dark-mode .genre-badge {
+            background: rgba(163, 230, 53, 0.2);
+            color: #bef264;
+        }
+
+        .hero-genre-pill {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(132, 204, 22, 0.15);
+            color: #4d7c0f;
+        }
+        body.dark-mode .hero-genre-pill {
+            background: rgba(163, 230, 53, 0.2);
+            color: #bef264;
+        }
+
+        .lib-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-playlist-plus {
+            background: linear-gradient(135deg, #22c55e, #84cc16);
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-playlist-plus:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(132, 204, 22, 0.35);
+        }
+
+        .row-action-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .song-edit-btn, .song-remove-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(255, 255, 255, 0.65);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        .song-edit-btn:hover {
+            background: rgba(132, 204, 22, 0.2);
+            border-color: #84cc16;
+        }
+        .song-remove-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+        }
+        body.dark-mode .song-edit-btn,
+        body.dark-mode .song-remove-btn {
+            background: rgba(30, 41, 59, 0.8);
+            color: #e2e8f0;
+            border-color: rgba(148, 163, 184, 0.25);
+        }
+
+        .liked-pill-action {
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(255, 255, 255, 0.75);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: #1e293b;
+        }
+        .liked-pill-action.edit:hover {
+            background: rgba(132, 204, 22, 0.2);
+            border-color: #84cc16;
+        }
+        .liked-pill-action.unlike {
+            color: #dc2626;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .liked-pill-action.unlike:hover {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: #ef4444;
+        }
+        body.dark-mode .liked-pill-action {
+            background: rgba(30, 41, 59, 0.85);
+            color: #f1f5f9;
+        }
+        body.dark-mode .liked-pill-action.unlike {
+            color: #fca5a5;
+        }
+
+        /* PLAYLISTS GRID: */
+        .playlists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .custom-pl-card {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 18px;
+            padding: 14px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .custom-pl-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+        body.dark-mode .custom-pl-card {
+            background: rgba(30, 41, 59, 0.75);
+            border-color: rgba(148, 163, 184, 0.2);
+        }
+        .custom-pl-cover {
+            width: 100%;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #84cc16, #10b981);
+        }
+        .custom-pl-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .custom-pl-title {
+            font-size: 1rem;
+            font-weight: 800;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .custom-pl-meta {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+        body.dark-mode .custom-pl-meta {
+            color: #94a3b8;
+        }
+
+        /* MODAL OVERLAY: */
+        .melodia-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .melodia-modal-overlay.open {
+            display: flex;
+        }
+        .melodia-modal-box {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 88vh;
+        }
+        body.dark-mode .melodia-modal-box {
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        .melodia-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .melodia-modal-head h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .modal-close-x {
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: inherit;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .modal-close-x:hover {
+            background: rgba(148, 163, 184, 0.2);
+        }
+        .modal-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .modal-field label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #475569;
+        }
+        body.dark-mode .modal-field label {
+            color: #cbd5e1;
+        }
+        .modal-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .checklist-song-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .checklist-song-item:hover {
+            background: rgba(132, 204, 22, 0.1);
+        }
+        .checklist-song-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #84cc16;
+            cursor: pointer;
+        }
+        .checklist-song-item img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BELL NOTIFICATION POP-UP PANEL (TOP RIGHT CORNER) -->
+    <div id="desktop-toast" class="desktop-toast" style="display: none;">
+        <div class="toast-header">
+            <div class="toast-brand">
+                <span class="melodia-mini-icon">🎵</span>
+                <strong>Melodia</strong>
+            </div>
+            <div class="toast-meta">
+                <span id="toast-sync-clock">synced</span>
+                <button id="toast-close-btn" class="toast-close">✕</button>
+            </div>
+        </div>
+        <div id="toast-ringing-bar" class="toast-ringing-banner" style="display: none;">
+            <span>🔔 Alarm sedang berbunyi!</span>
+            <button id="toast-stop-ring-btn" class="toast-btn" style="flex:0; padding:4px 10px;">Stop</button>
+        </div>
+        <div id="toast-items-container" class="toast-items-container"></div>
+    </div>
+
+    <!-- MAIN MELODIA WINDOW -->
+    <div class="melodia-window">
+        
+        <!-- LEFT SIDEBAR -->
+       <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-icon">
+                        <img src="logo melodia utama (1).ico" alt="Melodia Logo" class="brand-logo-img">
+                    </div>
+                    <div class="brand-text">
+                        <h1>Melodia</h1>
+                        <p>Music Every Moment<br>in Rhythm.</p>
+                    </div>
+                </div>
+
+                <nav class="nav-list">
+                    <a href="#" class="nav-item active" data-page="home">
+                        <span class="nav-icon">🏠</span> Home
+                    </a>
+                    <a href="#" class="nav-item" data-page="playlist">
+                        <span class="nav-icon">🎶</span> All Songs
+                    </a>
+                    <!-- APPEARS AUTOMATICALLY AFTER A PLAYLIST IS CONFIRMED -->
+                    <a href="#" class="nav-item" id="nav-custom-playlists" data-page="playlists" style="display: none;">
+                        <span class="nav-icon">📂</span> Playlists
+                    </a>
+                    <a href="#" class="nav-item" data-page="liked">
+                        <span class="nav-icon">🤍</span> Liked Songs
+                    </a>
+                    <a href="#" class="nav-item" data-page="schedule">
+                        <span class="nav-icon">📅</span> Schedule
+                    </a>
+                    <a href="#" class="nav-item" data-page="settings">
+                        <span class="nav-icon">⚙️</span> Settings
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- RIGHT CONTENT AREA -->
+        <div class="content-area">
+            
+            <!-- TOP BAR: SEARCH + BELL & SHUTDOWN -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search songs, artist, genre...">
+                    <span class="shortcut-badge">Ctrl + K</span>
+                </div>
+
+                <div class="topbar-right">
+                    <button id="test-alarm-bell" class="circle-icon-btn" title="Lihat Pengingat & Hitung Mundur Alarm">🔔</button>
+                    <button id="shutdown-app-btn" class="circle-icon-btn shutdown-btn" title="Keluar dari Melodia">⏻</button>
+                    <div class="win-controls">
+                        <span>—</span>
+                        <span>▢</span>
+                        <span>✕</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 1. HOME PAGE: -->
+            <div id="page-home" class="page-view active">
+                <div class="home-grid">
+                    
+                    <!-- TOP & BOTTOM LEFT -->
+                    <div class="home-left-col">
+                        
+                        <!-- HERO NOW PLAYING CARD -->
+                        <div class="glass-card hero-player-card">
+                            <div class="sparkles">✨</div>
+                            <div class="album-vinyl-wrap">
+                                <div class="album-cover-box">
+                                    <img id="hero-cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" alt="Album Cover">
+                                    <button id="hero-like-btn" class="cover-heart-btn" title="Liked Songs">🤍</button>
+                                </div>
+                                <div class="vinyl-disc" id="vinyl-disc">
+                                    <div class="vinyl-inner"></div>
+                                </div>
+                            </div>
+
+                            <div class="hero-controls-side">
+                                <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
+                                    <h2 id="hero-title" style="margin:0;">Belum ada lagu</h2>
+                                    <button id="hero-edit-btn" class="ctrl-icon" title="Edit Metadata Lagu" style="font-size:0.9rem;">✏️</button>
+                                </div>
+                                <p id="hero-artist">Tambahkan file MP3 untuk mulai memutar musik</p>
+                                <span id="hero-genre" class="hero-genre-pill">No Music</span>
+
+                                <div class="hero-progress">
+                                    <input type="range" id="progress-bar" value="0" min="0" max="100">
+                                    <div class="time-row">
+                                        <span id="current-time">00:00</span>
+                                        <span id="total-duration">00:00</span>
+                                    </div>
+                                </div>
+
+                              <div class="hero-buttons">
+                                    <button id="shuffle-btn" class="player-ctrl-btn" title="Shuffle: Off" aria-pressed="false">
+                                        <svg viewBox="0 0 24 24">
+                                            <polyline points="16 3 21 3 21 8"></polyline>
+                                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                                            <polyline points="21 16 21 21 16 21"></polyline>
+                                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                                        </svg>
+                                    </button>
+
+                                    <button id="prev-btn" class="player-ctrl-btn" title="Previous">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="19 20 9 12 19 4 19 20" fill="currentColor"></polygon>
+                                            <line x1="5" y1="19" x2="5" y2="5"></line>
+                                        </svg>
+                                    </button>
+
+                                    <button id="play-pause-btn" class="lime-play-btn" title="Play / Pause">
+                                        <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                    </button>
+
+                                    <button id="next-btn" class="player-ctrl-btn" title="Next">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="5 4 15 12 5 20 5 4" fill="currentColor"></polygon>
+                                            <line x1="19" y1="5" x2="19" y2="19"></line>
+                                        </svg>
+                                    </button>
+
+                                    <button id="repeat-btn" class="player-ctrl-btn" title="Repeat: Off" aria-pressed="false">
+                                        <svg viewBox="0 0 24 24">
+                                            <polyline points="17 1 21 5 17 9"></polyline>
+                                            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                            <polyline points="7 23 3 19 7 15"></polyline>
+                                            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                                        </svg>
+                                        <span class="repeat-one-badge">1</span>
+                                    </button>
+                                </div>
+
+                                <!-- VOLUME & MUTE CONTROLS -->
+                                <div class="hero-volume" style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px;">
+                                    <button id="vol-mute-btn" class="ctrl-icon" title="Mute / Unmute" style="font-size: 1rem;">🔊</button>
+                                    <input type="range" id="volume-slider" value="75" min="0" max="100" style="width: 130px; accent-color: #84cc16; cursor: pointer;">
+                                    <span id="vol-percent" style="font-size: 0.74rem; color: #64748b; min-width: 32px;">75%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ALL SONGS CARD -->
+                        <div class="glass-card playlist-strip-card">
+                            <div class="card-head">
+                                <h3><span class="green-icon">🎶</span> All Songs</h3>
+                                <a href="#" id="see-all-playlist" class="see-all-link">See all →</a>
+                            </div>
+
+                            <div class="playlist-cards-row" id="playlist-cards-row">
+                                <!-- Populated automatically by JavaScript -->
+                                <input type="file" id="music-file-input" accept="audio/*" multiple hidden>
+                                <div class="pl-card add-playlist-box" id="add-music-card-btn">
+                                    <div class="plus-sign">+</div>
+                                    <span>Add Music</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT: TODAY'S TASKS & NEXT ALARM -->
+                    <div class="home-right-col">
+                        
+                        <!-- TODAY'S TASKS -->
+                        <div class="glass-card tasks-card">
+                            <div class="card-head">
+                                <h3><span class="green-icon">📅</span> Today's Tasks</h3>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <button id="home-quick-add-btn" class="btn-lime" style="padding: 4px 10px; font-size: 0.75rem; border-radius: 8px;">+ Add</button>
+                                    <a href="#" id="see-all-tasks" class="see-all-link">See all →</a>
+                                </div>
+                            </div>
+
+                            <div class="today-task-list" id="today-task-list">
+                                <!-- Populated automatically by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- NEXT ALARM CARD (NO PLAY BUTTON) -->
+                        <div class="glass-card next-alarm-card">
+                            <div class="sparkles-sm">✨</div>
+                            <div class="alarm-head">
+                                <span class="orange-bell">🔔</span>
+                                <span>Next Alarm</span>
+                            </div>
+                            <div class="next-alarm-row">
+                                <div>
+                                    <div id="next-alarm-time" class="big-alarm-time">--:--</div>
+                                    <div id="next-alarm-title" class="alarm-task-label">Tidak ada alarm terjadwal</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-PAGES WORKSPACE: ALL SONGS, LIKED SONGS, SCHEDULE, PLAYLISTS, & SETTINGS -->
+            <div id="subpages-workspace" class="subpages-workspace">
+                
+                <!-- LEFT MAIN PAGE AREA -->
+                <div class="subpages-left-main">
+                    
+                    <!-- 2. SCHEDULE / ADD TASK PAGE: -->
+                    <div id="page-schedule" class="page-view" style="display: none;">
+                        <div class="schedule-grid">
+                            
+                            <!-- LEFT COLUMN: SCHEDULE LIST -->
+                            <div class="glass-card schedule-list-panel">
+                                <div class="sched-header">
+                                    <div class="sched-title-wrap">
+                                        <div class="green-cal-box">📅</div>
+                                        <div>
+                                            <h2>Schedule</h2>
+                                            <p>Set your tasks and let Melodia remind you!</p>
+                                        </div>
+                                    </div>
+                                    <span class="synced-badge" id="live-os-clock">● Synced • 00:00</span>
+                                </div>
+
+                                <div class="filter-pills">
+                                    <button class="pill active" data-filter="all">All</button>
+                                    <button class="pill" data-filter="today">Today</button>
+                                    <button class="pill" data-filter="upcoming">Upcoming</button>
+                                </div>
+
+                                <div class="schedule-items-list" id="schedule-items-list">
+                                    <!-- Populated automatically by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- MIDDLE COLUMN: + ADD NEW TASK FORM -->
+                            <div class="glass-card add-task-panel">
+                                <h3><span class="green-plus">＋</span> Add New Task</h3>
+
+                                <label>Task Description</label>
+                                <input type="text" id="input-task-desc" class="glass-input" placeholder="Review Laporan Internship">
+
+                                <label>Date & Time</label>
+                                <div class="date-time-row">
+                                    <input type="date" id="input-task-date" class="glass-input">
+                                    <input type="time" id="input-task-time" class="glass-input">
+                                </div>
+
+                                <label>Select Music (MP3)</label>
+                                <div class="music-picker-box">
+                                    <img id="picker-cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100&q=80" alt="Cover">
+                                    <select id="input-task-music">
+                                        <option value="">-- Belum ada lagu --</option>
+                                    </select>
+                                </div>
+
+                                <label>Repeat (Optional)</label>
+                                <select id="input-task-repeat" class="glass-input">
+                                    <option value="None">None</option>
+                                    <option value="Daily">Daily</option>
+                                    <option value="Weekdays">Weekdays</option>
+                                </select>
+
+                                <div class="form-btn-row">
+                                    <button id="clear-task-form-btn" class="btn-cancel">Cancel</button>
+                                    <button id="save-new-task-btn" class="btn-lime">+ Add Task</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 3. ALL SONGS & LIKED SONGS PAGE: -->
+                    <div id="page-library" class="page-view" style="display: none;">
+                        <div class="glass-card full-library-card">
+                            <div class="card-head">
+                                <h2 id="library-heading">🎶 All Songs</h2>
+                                <div class="lib-actions-group">
+                                    <button id="liked-edit-mode-btn" class="btn-playlist-plus" style="display: none;">Edit ✏️</button>
+                                    <button id="create-playlist-btn" class="btn-playlist-plus">Playlist+</button>
+                                    <button id="lib-add-music-btn" class="btn-lime">+ Import MP3</button>
+                                </div>
+                            </div>
+                            <div id="full-song-list" class="full-song-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- NEW PAGE: PLAYLISTS (USER CUSTOM PLAYLISTS): -->
+                    <div id="page-playlists" class="page-view" style="display: none;">
+                        <div class="glass-card full-library-card">
+                            <!-- VIEW 1: ALL PLAYLISTS LIST -->
+                            <div id="playlists-overview">
+                                <div class="card-head">
+                                    <h2>📂 Playlists</h2>
+                                    <button id="playlists-new-btn" class="btn-playlist-plus">Playlist+</button>
+                                </div>
+                                <div id="playlists-grid" class="playlists-grid"></div>
+                            </div>
+
+                            <!-- VIEW 2: SELECTED PLAYLIST CONTENT DETAILS -->
+                            <div id="playlist-detail-view" style="display: none;">
+                                <div class="card-head" style="flex-wrap: wrap; gap: 10px;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <button id="pl-detail-back-btn" class="btn-cancel" style="padding: 6px 12px;">← Kembali</button>
+                                        <div>
+                                            <h2 id="pl-detail-title" style="margin: 0;">Nama Playlist</h2>
+                                            <span id="pl-detail-count" class="custom-pl-meta">0 lagu</span>
+                                        </div>
+                                    </div>
+                                    <div class="lib-actions-group">
+                                        <button id="pl-detail-play-btn" class="btn-lime">▶ Play</button>
+                                        <button id="pl-detail-edit-btn" class="btn-playlist-plus">✏️ Edit / Tambah Lagu</button>
+                                        <button id="pl-detail-delete-btn" class="btn-cancel" style="border: 1px solid #fca5a5; color: #dc2626;">🗑️ Hapus</button>
+                                    </div>
+                                </div>
+                                <div id="pl-detail-song-list" class="full-song-list" style="margin-top: 14px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. SETTINGS PAGE: -->
+                    <div id="page-settings" class="page-view" style="display: none;">
+                        <div class="glass-card full-library-card" style="display: flex; flex-direction: column; gap: 16px;">
+                            <div class="card-head">
+                                <h2>⚙️ Settings</h2>
+                                <span class="synced-badge">● Desktop App Mode</span>
+                            </div>
+
+                            <!-- PRIMARY SETTING: FULLSCREEN -->
+                            <div class="lib-row" style="border: 1.5px solid rgba(132, 204, 22, 0.45); background: rgba(132, 204, 22, 0.08);">
+                                <div>
+                                    <strong>🖥️ Fullscreen <span class="genre-badge">Utama</span></strong>
+                                    <div class="settings-desc">Sembunyikan taskbar Windows & bilah atas tanpa mengunci layar (tetap bisa berpindah window)</div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span id="fullscreen-status-label" class="theme-status-label">Off</span>
+                                    <label class="fs-switch" title="Aktifkan / Nonaktifkan Fullscreen">
+                                        <input type="checkbox" id="settings-fullscreen-checkbox">
+                                        <span class="fs-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="lib-row">
+                                <div>
+                                    <strong>Alarm Volume</strong>
+                                    <div class="settings-desc">Volume nada dering saat Task Reminder berbunyi</div>
+                                </div>
+                                <input type="range" id="settings-alarm-vol" min="0" max="100" value="100" style="width: 150px; accent-color: #84cc16; cursor: pointer;">
+                            </div>
+
+                            <div class="lib-row">
+                                <div>
+                                    <strong>Windows Desktop Notification</strong>
+                                    <div class="settings-desc">Izinkan pop-up notifikasi sistem Windows saat alarm aktif</div>
+                                </div>
+                                <button id="settings-notif-btn" class="btn-lime">Aktifkan Notifikasi</button>
+                            </div>
+
+                            <div class="lib-row">
+                                <div>
+                                    <strong>Reset Demo Data</strong>
+                                    <div class="settings-desc">Kembalikan daftar tugas, lagu, & playlist ke kondisi awal</div>
+                                </div>
+                                <button id="settings-reset-btn" class="btn-cancel" style="border: 1px solid #cbd5e1;">Reset Data</button>
+                            </div>
+
+                            <div class="lib-row settings-theme-row">
+                                <div>
+                                    <strong>Appearance (Tema Tampilan)</strong>
+                                    <div class="settings-desc">Geser untuk beralih antara Light Mode (UI saat ini) & Dark Mode</div>
+                                </div>
+                                <div class="sky-switch-wrap">
+                                    <span id="theme-status-label" class="theme-status-label">☀️ Light Mode</span>
+                                    <label class="sky-toggle" title="Ganti Tema Light / Dark Mode">
+                                        <input type="checkbox" id="theme-sky-checkbox">
+                                        <span class="sky-slider">
+                                            <span class="sky-stars">
+                                                <i></i><i></i><i></i><i></i>
+                                            </span>
+                                            <span class="sky-clouds">
+                                                <i></i><i></i>
+                                            </span>
+                                            <span class="sky-orb">
+                                                <span class="crater c1"></span>
+                                                <span class="crater c2"></span>
+                                                <span class="crater c3"></span>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SLIM RIGHT GRID COLUMN: TODAY'S TASKS -> NEXT ALARM -> MUSIC PLAYER (PREV / PLAY-PAUSE / NEXT) -->
+                <aside class="subpage-right-col">
+                    <!-- LAYER 1: TODAY'S TASKS -->
+                    <div class="glass-card tasks-card-sm">
+                        <div class="card-head">
+                            <h3><span class="green-icon">📅</span> Today's Tasks</h3>
+                        </div>
+                        <div class="today-task-list" id="schedule-side-tasks"></div>
+                    </div>
+
+                    <!-- LAYER 2: NEXT ALARM (NO PLAY BUTTON) -->
+                    <div class="glass-card next-alarm-card">
+                        <div class="sparkles-sm">✨</div>
+                        <div class="alarm-head">
+                            <span class="orange-bell">🔔</span>
+                            <span>Next Alarm</span>
+                        </div>
+                        <div class="next-alarm-row">
+                            <div>
+                                <div id="sched-next-time" class="big-alarm-time">--:--</div>
+                                <div id="sched-next-title" class="alarm-task-label">Tidak ada alarm terjadwal</div>
+                                <div id="sched-next-song" class="alarm-song-sub">🎵 -</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LAYER 3: COMPACT MUSIC PLAYER (PREVIOUS, PLAY/PAUSE, NEXT — NO LOOP OR SHUFFLE) -->
+                    <div class="glass-card subpage-player-card">
+                        <div class="subpage-player-top">
+                            <img id="mini-cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100&q=80" alt="Cover">
+                            <div class="subpage-player-meta">
+                                <h4 id="mini-title">Belum ada lagu</h4>
+                                <span id="mini-artist">Tambahkan MP3 dulu</span>
+                            </div>
+                        </div>
+
+                        <div class="subpage-player-controls">
+                            <button id="mini-prev-btn" class="player-ctrl-btn" title="Previous">
+                                <svg viewBox="0 0 24 24">
+                                    <polygon points="19 20 9 12 19 4 19 20" fill="currentColor"></polygon>
+                                    <line x1="5" y1="19" x2="5" y2="5"></line>
+                                </svg>
+                            </button>
+
+                            <button id="mini-play-btn" class="lime-play-btn" title="Play / Pause">
+                                <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                            </button>
+
+                            <button id="mini-next-btn" class="player-ctrl-btn" title="Next">
+                                <svg viewBox="0 0 24 24">
+                                    <polygon points="5 4 15 12 5 20 5 4" fill="currentColor"></polygon>
+                                    <line x1="19" y1="5" x2="19" y2="19"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL 1: CUSTOMIZE / EDIT SONG METADATA: -->
+    <div id="edit-song-modal" class="melodia-modal-overlay">
+        <div class="melodia-modal-box">
+            <div class="melodia-modal-head">
+                <h3>✏️ Customize Lagu</h3>
+                <button id="edit-song-close" class="modal-close-x">✕</button>
+            </div>
+
+            <div class="modal-field">
+                <label for="edit-song-title">Title (Judul Lagu)</label>
+                <input type="text" id="edit-song-title" class="glass-input" placeholder="Masukkan judul lagu...">
+            </div>
+
+            <div class="modal-field">
+                <label for="edit-song-artist">Artist</label>
+                <input type="text" id="edit-song-artist" class="glass-input" placeholder="Masukkan nama artist...">
+            </div>
+
+            <div class="modal-field">
+                <label for="edit-song-genre">Genre</label>
+                <input type="text" id="edit-song-genre" class="glass-input" list="genre-suggestions" placeholder="Contoh: Pop, Lo-Fi, Synthwave, Rock...">
+                <datalist id="genre-suggestions">
+                    <option value="Pop">
+                    <option value="Rock">
+                    <option value="Lo-Fi">
+                    <option value="Synthwave">
+                    <option value="Acoustic">
+                    <option value="Jazz">
+                    <option value="Hip-Hop">
+                    <option value="Indie">
+                    <option value="Electronic">
+                    <option value="Classical">
+                </datalist>
+            </div>
+
+            <div class="modal-actions">
+                <button id="edit-song-cancel" class="btn-cancel">Batal</button>
+                <button id="edit-song-save" class="btn-lime">💾 Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CREATE / EDIT PLAYLIST (PLAYLIST+): -->
+    <div id="playlist-modal" class="melodia-modal-overlay">
+        <div class="melodia-modal-box">
+            <div class="melodia-modal-head">
+                <h3 id="playlist-modal-heading">📂 Buat Playlist Baru</h3>
+                <button id="playlist-modal-close" class="modal-close-x">✕</button>
+            </div>
+
+            <div class="modal-field">
+                <label for="playlist-name-input">Nama Playlist</label>
+                <input type="text" id="playlist-name-input" class="glass-input" placeholder="Contoh: A, b, Chill Vibes...">
+            </div>
+
+            <div class="modal-field">
+                <label>Select Songs from All Songs</label>
+                <div id="playlist-song-checklist" class="modal-checklist"></div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="playlist-modal-cancel" class="btn-cancel">Batal</button>
+                <button id="playlist-modal-confirm" class="btn-lime">✓ Confirm Playlist</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: IN-APP DIALOG (ALERT & CONFIRM REPLACEMENT): -->
+    <div id="app-dialog-modal" class="melodia-modal-overlay">
+        <div class="melodia-modal-box" style="max-width: 400px;">
+            <div class="melodia-modal-head">
+                <h3 id="app-dialog-title">🎵 Melodia</h3>
+                <button id="app-dialog-close" class="modal-close-x">✕</button>
+            </div>
+            <p id="app-dialog-message" style="margin: 0; font-size: 0.92rem; line-height: 1.5; opacity: 0.9;"></p>
+            <div class="modal-actions">
+                <button id="app-dialog-cancel" class="btn-cancel" style="display: none;">Cancel</button>
+                <button id="app-dialog-ok" class="btn-lime">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+    <script src="todolist.js"></script>
+</body>
+</html>
