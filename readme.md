@@ -91,8 +91,8 @@ Melodia/
 
 | Name | Role |
 | :--- | :--- |
-| **Mohammad Kemal Pasha** | Backend Developer (C++ OOP Engine, Winsock Server, WebView2 Desktop Host) |
-| **Fiqri Ramadhani** | Frontend Developer (UI/UX, HTML/CSS/JS, Audio Player, Alarm & Storage Logic) |
+| **Pasha** | Backend Developer (C++ OOP Engine, Winsock Server, WebView2 Desktop Host) |
+| **Fiqri** | Frontend Developer (UI/UX, HTML/CSS/JS, Audio Player, Alarm & Storage Logic) |
 
 ---
 
